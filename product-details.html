@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details - ShopNova</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f7f8fc;
+            color: #101828;
+        }
+        
+        a {
+            text-decoration: none;
+        }
+        /* =====================================================
+           TOP BAR
+        ===================================================== */
+        
+        .top-bar {
+            background: #101828;
+            color: white;
+            padding: 9px 0;
+            font-size: 13px;
+        }
+        
+        .top-bar-container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar i {
+            color: #fbbf24;
+            margin-right: 5px;
+        }
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+        
+        .main-navbar {
+            background: white;
+            border-bottom: 1px solid #eaecf0;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        /* LOGO */
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #172554;
+            font-size: 28px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        
+        .brand:hover {
+            color: #172554;
+        }
+        
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            background: linear-gradient( 135deg, #4f46e5, #7c3aed);
+            box-shadow: 0 7px 18px rgba(79, 70, 229, 0.25);
+        }
+        
+        .brand span {
+            color: #6d28d9;
+        }
+        /* SEARCH */
+        
+        .navbar-search {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .navbar-search input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #d0d5dd;
+            border-radius: 25px;
+            padding: 0 50px 0 20px;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .navbar-search input:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.08);
+        }
+        
+        .search-button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: #6d28d9;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* NAV ACTIONS */
+        
+        .nav-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-action {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #344054;
+            background: #f9fafb;
+            transition: 0.3s;
+        }
+        
+        .nav-action:hover {
+            background: #f3e8ff;
+            color: #6d28d9;
+        }
+        
+        .nav-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* =====================================================
+           PAGE
+        ===================================================== */
+        
+        .details-section {
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px 25px 70px;
+        }
+        /* BREADCRUMB */
+        
+        .breadcrumb-custom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #667085;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+        
+        .breadcrumb-custom a {
+            color: #6d28d9;
+            font-weight: 600;
+        }
+        /* =====================================================
+           PRODUCT DETAILS CARD
+        ===================================================== */
+        
+        .details-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(16, 24, 40, 0.05);
+        }
+        /* =====================================================
+           IMAGE SECTION
+        ===================================================== */
+        
+        .main-image-wrapper {
+            height: 500px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #f8fafc;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .main-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        
+        .main-image-wrapper:hover img {
+            transform: scale(1.04);
+        }
+        /* BADGE */
+        
+        .detail-badge {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            z-index: 3;
+            background: #ef4444;
+            color: white;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        /* WISHLIST */
+        
+        .detail-wishlist {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 3;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: white;
+            color: #667085;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            box-shadow: 0 5px 18px rgba(16, 24, 40, 0.12);
+            transition: 0.3s;
+        }
+        
+        .detail-wishlist:hover,
+        .detail-wishlist.active {
+            color: #ef4444;
+        }
+        /* =====================================================
+           PRODUCT INFO
+        ===================================================== */
+        
+        .product-category {
+            color: #7c3aed;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 9px;
+        }
+        
+        .product-title {
+            font-size: 36px;
+            line-height: 1.2;
+            font-weight: 850;
+            margin-bottom: 15px;
+        }
+        /* RATING */
+        
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        
+        .stars {
+            color: #f59e0b;
+            font-size: 17px;
+            letter-spacing: 2px;
+        }
+        
+        .rating-number {
+            font-size: 14px;
+            font-weight: 750;
+        }
+        
+        .review-count {
+            color: #98a2b3;
+            font-size: 13px;
+        }
+        /* PRICE */
+        
+        .price-box {
+            padding: 20px 0;
+            border-top: 1px solid #eaecf0;
+            border-bottom: 1px solid #eaecf0;
+            margin-bottom: 22px;
+        }
+        
+        .current-price {
+            font-size: 34px;
+            font-weight: 900;
+            color: #101828;
+        }
+        
+        .old-price {
+            margin-left: 12px;
+            color: #98a2b3;
+            text-decoration: line-through;
+            font-size: 16px;
+        }
+        
+        .discount {
+            margin-left: 10px;
+            background: #ecfdf3;
+            color: #027a48;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        /* DESCRIPTION */
+        
+        .description-title {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+        
+        .description {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .feature-box {
+            background: #f8fafc;
+            border: 1px solid #eaecf0;
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #475467;
+        }
+        
+        .feature-box i {
+            color: #6d28d9;
+            font-size: 19px;
+        }
+        /* =====================================================
+           QUANTITY
+        ===================================================== */
+        
+        .quantity-label {
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            width: 135px;
+            height: 45px;
+            border: 1px solid #d0d5dd;
+            border-radius: 9px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        
+        .quantity-control button {
+            width: 42px;
+            height: 100%;
+            border: none;
+            background: white;
+            color: #344054;
+            font-size: 17px;
+        }
+        
+        .quantity-control button:hover {
+            background: #f2f4f7;
+        }
+        
+        .quantity-control input {
+            width: 50px;
+            height: 100%;
+            border: none;
+            text-align: center;
+            outline: none;
+            font-weight: 700;
+        }
+        /* =====================================================
+           CART BUTTONS
+        ===================================================== */
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .add-cart-btn {
+            flex: 1;
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            background: linear-gradient( 135deg, #5b21b6, #7c3aed);
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+        
+        .add-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(124, 58, 237, 0.25);
+        }
+        
+        .buy-now-btn {
+            flex: 1;
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            background: #101828;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+        
+        .buy-now-btn:hover {
+            background: #344054;
+            transform: translateY(-2px);
+        }
+        /* =====================================================
+           DELIVERY INFO
+        ===================================================== */
+        
+        .delivery-box {
+            border-top: 1px solid #eaecf0;
+            padding-top: 20px;
+        }
+        
+        .delivery-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        
+        .delivery-item i {
+            color: #6d28d9;
+            font-size: 21px;
+        }
+        
+        .delivery-item strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+        
+        .delivery-item span {
+            color: #98a2b3;
+            font-size: 12px;
+        }
+        /* =====================================================
+           TABS
+        ===================================================== */
+        
+        .info-tabs {
+            margin-top: 30px;
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        
+        .nav-tabs {
+            border-bottom: 1px solid #eaecf0;
+            padding: 0 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            color: #667085;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 17px 20px;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            color: #6d28d9;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: #6d28d9;
+            border-bottom: 2px solid #6d28d9;
+            background: transparent;
+        }
+        
+        .tab-content {
+            padding: 25px;
+        }
+        
+        .tab-content p {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        /* =====================================================
+           REVIEWS
+        ===================================================== */
+        
+        .review {
+            padding: 18px 0;
+            border-bottom: 1px solid #eaecf0;
+        }
+        
+        .review:last-child {
+            border-bottom: none;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+        
+        .review-name {
+            font-size: 13px;
+            font-weight: 800;
+        }
+        
+        .review-date {
+            color: #98a2b3;
+            font-size: 11px;
+        }
+        
+        .review p {
+            margin: 6px 0 0;
+        }
+        /* =====================================================
+           RELATED PRODUCTS
+        ===================================================== */
+        
+        .related-section {
+            margin-top: 45px;
+        }
+        
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-heading h2 {
+            font-size: 25px;
+            font-weight: 850;
+            margin: 0;
+        }
+        
+        .section-heading a {
+            color: #6d28d9;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .related-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(16, 24, 40, 0.08);
+        }
+        
+        .related-image {
+            height: 210px;
+            background: #f8fafc;
+        }
+        
+        .related-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .related-info {
+            padding: 15px;
+        }
+        
+        .related-category {
+            color: #7c3aed;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        
+        .related-name {
+            color: #101828;
+            font-size: 14px;
+            font-weight: 750;
+            margin: 5px 0 8px;
+        }
+        
+        .related-price {
+            font-size: 17px;
+            font-weight: 850;
+        }
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+        
+        footer {
+            background: #101828;
+            color: #d0d5dd;
+            padding: 55px 25px 25px;
+            margin-top: 20px;
+        }
+        
+        .footer-container {
+            max-width: 1450px;
+            margin: auto;
+        }
+        
+        .footer-brand {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+        }
+        
+        .footer-brand span {
+            color: #a78bfa;
+        }
+        
+        .footer-description {
+            color: #98a2b3;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 350px;
+            margin-top: 12px;
+        }
+        
+        .footer-heading {
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        
+        .footer-links a {
+            color: #98a2b3;
+            font-size: 13px;
+        }
+        
+        .footer-links a:hover {
+            color: #c4b5fd;
+        }
+        
+        .copyright {
+            border-top: 1px solid #344054;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+            color: #667085;
+            font-size: 12px;
+        }
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+        
+        @media (max-width: 992px) {
+            .navbar-container {
+                flex-wrap: wrap;
+            }
+            .navbar-search {
+                order: 3;
+                flex-basis: 100%;
+                max-width: none;
+            }
+            .main-image-wrapper {
+                height: 430px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .top-bar {
+                display: none;
+            }
+            .navbar-container {
+                padding: 0 15px;
+            }
+            .brand {
+                font-size: 24px;
+            }
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .details-section {
+                padding: 25px 15px 50px;
+            }
+            .details-card {
+                padding: 18px;
+            }
+            .main-image-wrapper {
+                height: 330px;
+            }
+            .product-title {
+                font-size: 27px;
+            }
+            .current-price {
+                font-size: 28px;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+            .nav-tabs .nav-link {
+                white-space: nowrap;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+     TOP BAR
+========================================================== -->
+
+    <div class="top-bar">
+
+        <div class="top-bar-container">
+
+            <div>
+
+                <i class="bi bi-stars"></i> Welcome to ShopNova
+
+            </div>
+
+            <div>
+
+                <i class="bi bi-truck"></i> Free shipping on orders over ₹999
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+     NAVBAR
+========================================================== -->
+
+    <nav class="main-navbar">
+
+        <div class="navbar-container">
+
+
+            <!-- LOGO -->
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-icon">
+
+                    <i class="bi bi-bag-heart-fill"></i>
+
+                </div>
+
+                Shop<span>Nova</span>
+
+            </a>
+
+
+            <!-- SEARCH -->
+
+            <div class="navbar-search">
+
+                <input type="text" id="searchInput" placeholder="Search products..." onkeydown="
+                    if(event.key === 'Enter')
+                    searchProducts();
+                ">
+
+                <button class="search-button" onclick="searchProducts()">
+
+                <i class="bi bi-search"></i>
+
+            </button>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="nav-actions">
+
+
+                <a href="login.html" class="nav-action" title="Account">
+
+                    <i class="bi bi-person"></i>
+
+                </a>
+
+
+                <a href="wishlist.html" class="nav-action" title="Wishlist">
+
+                    <i class="bi bi-heart"></i>
+
+                    <span class="nav-badge" id="wishlistCount">
+                    0
+                </span>
+
+                </a>
+
+
+                <a href="cart.html" class="nav-action" title="Cart">
+
+                    <i class="bi bi-cart3"></i>
+
+                    <span class="nav-badge" id="cartCount">
+                    0
+                </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================================================
+     MAIN
+========================================================== -->
+
+    <section class="details-section">
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb-custom">
+
+            <a href="index.html">
+
+                <i class="bi bi-house"></i> Home
+
+            </a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <a href="products.html">
+            Products
+        </a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <span id="breadcrumbProduct">
+            Product
+        </span>
+
+        </div>
+
+
+
+        <!-- PRODUCT -->
+
+        <div class="details-card">
+
+            <div class="row g-5">
+
+
+                <!-- =================================================
+                 IMAGE
+            ================================================== -->
+
+                <div class="col-lg-6">
+
+
+                    <div class="main-image-wrapper">
+
+
+                        <span class="detail-badge" id="productBadge">
+                        SALE
+                    </span>
+
+
+                        <button class="detail-wishlist" id="wishlistButton" onclick="toggleWishlist()">
+
+                        <i
+                            class="bi bi-heart"
+                            id="wishlistIcon"
+                        ></i>
+
+                    </button>
+
+
+                        <img id="productImage" src="" alt="Product">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                 INFORMATION
+            ================================================== -->
+
+                <div class="col-lg-6">
+
+
+                    <div class="product-category" id="productCategory">
+                        ELECTRONICS
+                    </div>
+
+
+                    <h1 class="product-title" id="productTitle">
+                        Product Name
+                    </h1>
+
+
+                    <!-- RATING -->
+
+                    <div class="rating-row">
+
+
+                        <span class="stars" id="productStars">
+                        ★★★★★
+                    </span>
+
+
+                        <span class="rating-number" id="productRating">
+                        4.7
+                    </span>
+
+
+                        <span class="review-count" id="productReviews">
+                        (248 reviews)
+                    </span>
+
+                    </div>
+
+
+
+                    <!-- PRICE -->
+
+                    <div class="price-box">
+
+
+                        <span class="current-price" id="productPrice">
+                        ₹2,499
+                    </span>
+
+
+                        <span class="old-price" id="productOldPrice">
+                        ₹3,999
+                    </span>
+
+
+                        <span class="discount" id="productDiscount">
+                        38% OFF
+                    </span>
+
+                    </div>
+
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="description-title">
+
+                        Product Description
+
+                    </div>
+
+
+                    <p class="description" id="productDescription">
+
+                        Experience premium quality and modern design with this amazing product. Designed for everyday use and built to deliver excellent performance.
+
+                    </p>
+
+
+
+                    <!-- FEATURES -->
+
+                    <div class="feature-grid">
+
+
+                        <div class="feature-box">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            <span>
+                            Quality Guaranteed
+                        </span>
+
+                        </div>
+
+
+                        <div class="feature-box">
+
+                            <i class="bi bi-truck"></i>
+
+                            <span>
+                            Fast Delivery
+                        </span>
+
+                        </div>
+
+
+                        <div class="feature-box">
+
+                            <i class="bi bi-arrow-repeat"></i>
+
+                            <span>
+                            Easy Returns
+                        </span>
+
+                        </div>
+
+
+                        <div class="feature-box">
+
+                            <i class="bi bi-credit-card"></i>
+
+                            <span>
+                            Secure Payment
+                        </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUANTITY -->
+
+                    <div class="quantity-label">
+
+                        Quantity
+
+                    </div>
+
+
+                    <div class="quantity-control">
+
+
+                        <button onclick="decreaseQuantity()">
+
+                        <i class="bi bi-dash"></i>
+
+                    </button>
+
+
+                        <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+
+
+                        <button onclick="increaseQuantity()">
+
+                        <i class="bi bi-plus"></i>
+
+                    </button>
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="action-buttons">
+
+
+                        <button class="add-cart-btn" onclick="addToCart()">
+
+                        <i class="bi bi-cart-plus me-2"></i>
+
+                        Add to Cart
+
+                    </button>
+
+
+                        <button class="buy-now-btn" onclick="buyNow()">
+
+                        <i class="bi bi-lightning-fill me-2"></i>
+
+                        Buy Now
+
+                    </button>
+
+                    </div>
+
+
+
+                    <!-- DELIVERY -->
+
+                    <div class="delivery-box">
+
+
+                        <div class="delivery-item">
+
+                            <i class="bi bi-truck"></i>
+
+                            <div>
+
+                                <strong>
+                                Free Delivery
+                            </strong>
+
+                                <span>
+                                Free shipping on eligible orders
+                            </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="delivery-item">
+
+                            <i class="bi bi-box-seam"></i>
+
+                            <div>
+
+                                <strong>
+                                Secure Packaging
+                            </strong>
+
+                                <span>
+                                Carefully packed before dispatch
+                            </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="delivery-item">
+
+                            <i class="bi bi-arrow-return-left"></i>
+
+                            <div>
+
+                                <strong>
+                                7 Days Easy Return
+                            </strong>
+
+                                <span>
+                                Simple return and replacement policy
+                            </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================================
+         TABS
+    ====================================================== -->
+
+        <div class="info-tabs">
+
+
+            <ul class="nav nav-tabs" id="productTabs" role="tablist">
+
+
+                <li class="nav-item">
+
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#descriptionTab" type="button">
+
+                    Description
+
+                </button>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#specificationTab" type="button">
+
+                    Specifications
+
+                </button>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviewsTab" type="button">
+
+                    Reviews
+
+                </button>
+
+                </li>
+
+            </ul>
+
+
+
+            <div class="tab-content">
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="tab-pane fade show active" id="descriptionTab">
+
+                    <p id="longDescription">
+
+                        This premium product is designed with quality materials and modern technology. It combines excellent performance, attractive design and reliable everyday usability.
+
+                        <br><br> Shop confidently with ShopNova and enjoy secure payment, fast delivery and easy returns.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- SPECIFICATIONS -->
+
+                <div class="tab-pane fade" id="specificationTab">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered">
+
+                            <tbody>
+
+                                <tr>
+                                    <th>Brand</th>
+                                    <td>ShopNova</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Category</th>
+                                    <td id="specCategory">
+                                        Electronics
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Product Quality</th>
+                                    <td>Premium</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Availability</th>
+                                    <td>
+                                        <span class="text-success fw-bold">
+                                        In Stock
+                                    </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Warranty</th>
+                                    <td>1 Year</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Return Policy</th>
+                                    <td>7 Days</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- REVIEWS -->
+
+                <div class="tab-pane fade" id="reviewsTab">
+
+
+                    <div class="review">
+
+
+                        <div class="review-header">
+
+                            <span class="review-name">
+                            Rahul
+                        </span>
+
+                            <span class="review-date">
+                            2 days ago
+                        </span>
+
+                        </div>
+
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+
+                        <p>
+                            Excellent product. Quality is very good and delivery was fast.
+                        </p>
+
+                    </div>
+
+
+                    <div class="review">
+
+
+                        <div class="review-header">
+
+                            <span class="review-name">
+                            Priya
+                        </span>
+
+                            <span class="review-date">
+                            1 week ago
+                        </span>
+
+                        </div>
+
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+
+                        <p>
+                            Really happy with my purchase. Product looks exactly like the pictures.
+                        </p>
+
+                    </div>
+
+
+                    <div class="review">
+
+
+                        <div class="review-header">
+
+                            <span class="review-name">
+                            Arun
+                        </span>
+
+                            <span class="review-date">
+                            2 weeks ago
+                        </span>
+
+                        </div>
+
+
+                        <div class="stars">
+                            ★★★★☆
+                        </div>
+
+
+                        <p>
+                            Good value for money. Packaging was also excellent.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================================
+         RELATED PRODUCTS
+    ====================================================== -->
+
+        <div class="related-section">
+
+
+            <div class="section-heading">
+
+                <h2>
+                    You May Also Like
+                </h2>
+
+                <a href="products.html">
+
+                View All
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+            </div>
+
+
+            <div class="row g-4" id="relatedProducts">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================================
+     FOOTER
+========================================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="row g-4">
+
+
+                <div class="col-lg-5">
+
+                    <div class="footer-brand">
+
+                        Shop<span>Nova</span>
+
+                    </div>
+
+                    <p class="footer-description">
+
+                        Your one-stop destination for quality products, amazing deals and a smooth online shopping experience.
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-6 col-lg-2">
+
+                    <div class="footer-heading">
+                        Shop
+                    </div>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="products.html">
+                            All Products
+                        </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                            Electronics
+                        </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                            Fashion
+                        </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                            Beauty
+                        </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="col-6 col-lg-2">
+
+                    <div class="footer-heading">
+                        Account
+                    </div>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="login.html">
+                            Login
+                        </a>
+                        </li>
+
+                        <li>
+                            <a href="register.html">
+                            Register
+                        </a>
+                        </li>
+
+                        <li>
+                            <a href="wishlist.html">
+                            Wishlist
+                        </a>
+                        </li>
+
+                        <li>
+                            <a href="cart.html">
+                            Cart
+                        </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="col-lg-3">
+
+                    <div class="footer-heading">
+                        Contact
+                    </div>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <i class="bi bi-envelope me-2"></i> support@shopnova.com
+                        </li>
+
+                        <li>
+                            <i class="bi bi-telephone me-2"></i> +91 98765 43210
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+
+                © 2026 ShopNova. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================================
+     TOAST
+========================================================== -->
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+        <div id="shopToast" class="toast" role="alert">
+
+            <div class="toast-header">
+
+                <i class="bi bi-bag-heart-fill text-primary me-2"></i>
+
+                <strong class="me-auto">
+                ShopNova
+            </strong>
+
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+
+            </div>
+
+            <div class="toast-body" id="toastMessage">
+                Product added to cart.
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
+    <script>
+        /* ==========================================================
+           PRODUCT DATA
+           Same IDs as products.html
+        ========================================================== */
+
+        const products = [
+
+            {
+                id: 1,
+                name: "Premium Wireless Headphones",
+                category: "Electronics",
+                price: 2499,
+                oldPrice: 3999,
+                rating: 4.7,
+                reviews: 248,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+                badge: "Sale"
+            },
+
+            {
+                id: 2,
+                name: "Smart Watch Pro",
+                category: "Electronics",
+                price: 3499,
+                oldPrice: 4999,
+                rating: 4.8,
+                reviews: 391,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+                badge: "Hot"
+            },
+
+            {
+                id: 3,
+                name: "Classic Men's Jacket",
+                category: "Fashion",
+                price: 2199,
+                oldPrice: 3299,
+                rating: 4.5,
+                reviews: 172,
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80",
+                badge: "Sale"
+            },
+
+            {
+                id: 4,
+                name: "Women's Fashion Handbag",
+                category: "Fashion",
+                price: 1899,
+                oldPrice: 2999,
+                rating: 4.6,
+                reviews: 215,
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80",
+                badge: "New"
+            },
+
+            {
+                id: 5,
+                name: "Smart LED Television 43 Inch",
+                category: "Electronics",
+                price: 28999,
+                oldPrice: 34999,
+                rating: 4.6,
+                reviews: 127,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=80",
+                badge: "Hot"
+            },
+
+            {
+                id: 6,
+                name: "Modern Coffee Maker",
+                category: "Home & Kitchen",
+                price: 3299,
+                oldPrice: 4499,
+                rating: 4.4,
+                reviews: 96,
+                image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+                badge: "New"
+            },
+
+            {
+                id: 7,
+                name: "Luxury Face Serum",
+                category: "Beauty",
+                price: 899,
+                oldPrice: 1299,
+                rating: 4.7,
+                reviews: 328,
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80",
+                badge: "Sale"
+            },
+
+            {
+                id: 8,
+                name: "Hydrating Face Cream",
+                category: "Beauty",
+                price: 699,
+                oldPrice: 999,
+                rating: 4.5,
+                reviews: 183,
+                image: "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=80",
+                badge: "New"
+            },
+
+            {
+                id: 9,
+                name: "Professional Sports Shoes",
+                category: "Sports",
+                price: 2799,
+                oldPrice: 3999,
+                rating: 4.8,
+                reviews: 457,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+                badge: "Hot"
+            },
+
+            {
+                id: 10,
+                name: "Ergonomic Office Chair",
+                category: "Home & Kitchen",
+                price: 8499,
+                oldPrice: 10999,
+                rating: 4.6,
+                reviews: 145,
+                image: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=900&q=80",
+                badge: "Sale"
+            },
+
+            {
+                id: 11,
+                name: "Portable Bluetooth Speaker",
+                category: "Electronics",
+                price: 1599,
+                oldPrice: 2499,
+                rating: 4.5,
+                reviews: 264,
+                image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80",
+                badge: "New"
+            },
+
+            {
+                id: 12,
+                name: "Premium Sunglasses",
+                category: "Fashion",
+                price: 1299,
+                oldPrice: 1999,
+                rating: 4.4,
+                reviews: 119,
+                image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
+                badge: "Sale"
+            }
+
+        ];
+
+
+
+        /* ==========================================================
+           GET PRODUCT ID FROM URL
+        ========================================================== */
+
+        const urlParams =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        let productId =
+            Number(
+                urlParams.get("id")
+            );
+
+
+        /*
+           If no ID is provided,
+           show first product.
+        */
+
+        if (!productId) {
+
+            productId = 1;
+
+        }
+
+
+
+        let product =
+            products.find(
+                item => item.id === productId
+            );
+
+
+        if (!product) {
+
+            product = products[0];
+
+        }
+
+
+
+        /* ==========================================================
+           FORMAT PRICE
+        ========================================================== */
+
+        function formatPrice(price) {
+
+            return "₹" +
+                price.toLocaleString("en-IN");
+
+        }
+
+
+
+        /* ==========================================================
+           CREATE STARS
+        ========================================================== */
+
+        function createStars(rating) {
+
+            let stars = "";
+
+            for (
+                let i = 1; i <= 5; i++
+            ) {
+
+                stars +=
+                    rating >= i ?
+                    "★" :
+                    "☆";
+
+            }
+
+            return stars;
+
+        }
+
+
+
+        /* ==========================================================
+           CALCULATE DISCOUNT
+        ========================================================== */
+
+        function calculateDiscount() {
+
+            return Math.round(
+                (
+                    (
+                        product.oldPrice -
+                        product.price
+                    ) /
+                    product.oldPrice
+                ) *
+                100
+            );
+
+        }
+
+
+
+        /* ==========================================================
+           LOAD PRODUCT
+        ========================================================== */
+
+        function loadProduct() {
+
+
+            document.title =
+                product.name +
+                " - ShopNova";
+
+
+            document
+                .getElementById("breadcrumbProduct")
+                .textContent =
+                product.name;
+
+
+            document
+                .getElementById("productBadge")
+                .textContent =
+                product.badge;
+
+
+            document
+                .getElementById("productCategory")
+                .textContent =
+                product.category;
+
+
+            document
+                .getElementById("productTitle")
+                .textContent =
+                product.name;
+
+
+            document
+                .getElementById("productStars")
+                .textContent =
+                createStars(product.rating);
+
+
+            document
+                .getElementById("productRating")
+                .textContent =
+                product.rating;
+
+
+            document
+                .getElementById("productReviews")
+                .textContent =
+                "(" +
+                product.reviews +
+                " reviews)";
+
+
+            document
+                .getElementById("productPrice")
+                .textContent =
+                formatPrice(product.price);
+
+
+            document
+                .getElementById("productOldPrice")
+                .textContent =
+                formatPrice(product.oldPrice);
+
+
+            document
+                .getElementById("productDiscount")
+                .textContent =
+                calculateDiscount() +
+                "% OFF";
+
+
+            document
+                .getElementById("productImage")
+                .src =
+                product.image;
+
+
+            document
+                .getElementById("productImage")
+                .alt =
+                product.name;
+
+
+            document
+                .getElementById("specCategory")
+                .textContent =
+                product.category;
+
+
+            document
+                .getElementById("productDescription")
+                .textContent =
+
+                "Discover the " +
+                product.name +
+                ", a premium " +
+                product.category.toLowerCase() +
+                " product designed for quality, comfort and everyday performance. Shop with confidence at ShopNova and enjoy fast delivery and easy returns.";
+
+
+            document
+                .getElementById("longDescription")
+                .innerHTML =
+
+                `
+        <strong>${product.name}</strong>
+        is one of our popular products in the
+        ${product.category.toLowerCase()} category.
+
+        <br><br>
+
+        Designed with quality, performance and
+        modern style in mind, this product is
+        perfect for customers looking for
+        reliable value.
+
+        <br><br>
+
+        ShopNova provides secure checkout,
+        fast delivery and easy returns so you
+        can shop with confidence.
+        `;
+
+
+            updateWishlistButton();
+
+        }
+
+
+
+        /* ==========================================================
+           CART
+        ========================================================== */
+
+        function getCart() {
+
+            return JSON.parse(
+                localStorage.getItem(
+                    "shopNovaCart"
+                )
+            ) || [];
+
+        }
+
+
+        function saveCart(cart) {
+
+            localStorage.setItem(
+                "shopNovaCart",
+                JSON.stringify(cart)
+            );
+
+        }
+
+
+        function addToCart() {
+
+
+            const quantity =
+                Number(
+                    document
+                    .getElementById("quantity")
+                    .value
+                );
+
+
+            const cart =
+                getCart();
+
+
+            const existing =
+                cart.find(
+                    item =>
+                    item.id === product.id
+                );
+
+
+            if (existing) {
+
+                existing.quantity += quantity;
+
+            } else {
+
+                cart.push({
+
+                    id: product.id,
+
+                    name: product.name,
+
+                    category: product.category,
+
+                    price: product.price,
+
+                    image: product.image,
+
+                    quantity: quantity
+
+                });
+
+            }
+
+
+            saveCart(cart);
+
+
+            updateCartCount();
+
+
+            showToast(
+                quantity +
+                " × " +
+                product.name +
+                " added to cart."
+            );
+
+        }
+
+
+
+        /* ==========================================================
+           CART COUNT
+        ========================================================== */
+
+        function updateCartCount() {
+
+            const cart =
+                getCart();
+
+
+            const count =
+                cart.reduce(
+                    (total, item) =>
+                    total + item.quantity,
+                    0
+                );
+
+
+            document
+                .getElementById("cartCount")
+                .textContent =
+                count;
+
+        }
+
+
+
+        /* ==========================================================
+           QUANTITY
+        ========================================================== */
+
+        function increaseQuantity() {
+
+            const input =
+                document.getElementById(
+                    "quantity"
+                );
+
+
+            let value =
+                Number(input.value);
+
+
+            if (value < 10) {
+
+                value++;
+
+            }
+
+
+            input.value = value;
+
+        }
+
+
+        function decreaseQuantity() {
+
+            const input =
+                document.getElementById(
+                    "quantity"
+                );
+
+
+            let value =
+                Number(input.value);
+
+
+            if (value > 1) {
+
+                value--;
+
+            }
+
+
+            input.value = value;
+
+        }
+
+
+
+        /* ==========================================================
+           BUY NOW
+        ========================================================== */
+
+        function buyNow() {
+
+            addToCart();
+
+            setTimeout(function() {
+
+                window.location.href =
+                    "cart.html";
+
+            }, 500);
+
+        }
+
+
+
+        /* ==========================================================
+           WISHLIST
+        ========================================================== */
+
+        function getWishlist() {
+
+            return JSON.parse(
+                localStorage.getItem(
+                    "shopNovaWishlist"
+                )
+            ) || [];
+
+        }
+
+
+        function saveWishlist(list) {
+
+            localStorage.setItem(
+                "shopNovaWishlist",
+                JSON.stringify(list)
+            );
+
+        }
+
+
+        function toggleWishlist() {
+
+
+            let wishlist =
+                getWishlist();
+
+
+            const index =
+                wishlist.findIndex(
+                    item =>
+                    item.id === product.id
+                );
+
+
+            if (index !== -1) {
+
+                wishlist.splice(
+                    index,
+                    1
+                );
+
+
+                showToast(
+                    "Removed from wishlist."
+                );
+
+            } else {
+
+                wishlist.push({
+
+                    id: product.id,
+
+                    name: product.name,
+
+                    category: product.category,
+
+                    price: product.price,
+
+                    image: product.image,
+
+                    rating: product.rating
+
+                });
+
+
+                showToast(
+                    "Added to wishlist ❤️"
+                );
+
+            }
+
+
+            saveWishlist(wishlist);
+
+
+            updateWishlistCount();
+
+            updateWishlistButton();
+
+        }
+
+
+        function updateWishlistButton() {
+
+
+            const wishlist =
+                getWishlist();
+
+
+            const exists =
+                wishlist.some(
+                    item =>
+                    item.id === product.id
+                );
+
+
+            const button =
+                document.getElementById(
+                    "wishlistButton"
+                );
+
+
+            const icon =
+                document.getElementById(
+                    "wishlistIcon"
+                );
+
+
+            if (exists) {
+
+                button.classList.add(
+                    "active"
+                );
+
+                icon.className =
+                    "bi bi-heart-fill";
+
+            } else {
+
+                button.classList.remove(
+                    "active"
+                );
+
+                icon.className =
+                    "bi bi-heart";
+
+            }
+
+        }
+
+
+
+        /* ==========================================================
+           WISHLIST COUNT
+        ========================================================== */
+
+        function updateWishlistCount() {
+
+            const wishlist =
+                getWishlist();
+
+
+            document
+                .getElementById(
+                    "wishlistCount"
+                )
+                .textContent =
+                wishlist.length;
+
+        }
+
+
+
+        /* ==========================================================
+           RELATED PRODUCTS
+        ========================================================== */
+
+        function loadRelatedProducts() {
+
+
+            const related =
+                products
+                .filter(
+                    item =>
+                    item.id !== product.id &&
+                    item.category ===
+                    product.category
+                )
+                .slice(0, 4);
+
+
+            const container =
+                document.getElementById(
+                    "relatedProducts"
+                );
+
+
+            container.innerHTML = "";
+
+
+            related.forEach(
+                function(item) {
+
+
+                    const col =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    col.className =
+                        "col-12 col-sm-6 col-lg-3";
+
+
+                    col.innerHTML = `
+
+                <a
+                    href="product-details.html?id=${item.id}"
+                    style="color:inherit;"
+                >
+
+                    <div class="related-card">
+
+
+                        <div class="related-image">
+
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="related-info">
+
+
+                            <div class="related-category">
+
+                                ${item.category}
+
+                            </div>
+
+
+                            <div class="related-name">
+
+                                ${item.name}
+
+                            </div>
+
+
+                            <div class="stars mb-1">
+
+                                ${createStars(item.rating)}
+
+                            </div>
+
+
+                            <div class="related-price">
+
+                                ${formatPrice(item.price)}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            `;
+
+
+                    container.appendChild(col);
+
+                }
+            );
+
+        }
+
+
+
+        /* ==========================================================
+           SEARCH
+        ========================================================== */
+
+        function searchProducts() {
+
+            const search =
+                document
+                .getElementById(
+                    "searchInput"
+                )
+                .value
+                .trim();
+
+
+            if (!search) {
+
+                window.location.href =
+                    "products.html";
+
+                return;
+
+            }
+
+
+            window.location.href =
+                "products.html?search=" +
+                encodeURIComponent(search);
+
+        }
+
+
+
+        /* ==========================================================
+           TOAST
+        ========================================================== */
+
+        function showToast(message) {
+
+
+            document
+                .getElementById(
+                    "toastMessage"
+                )
+                .textContent =
+                message;
+
+
+            const toastElement =
+                document.getElementById(
+                    "shopToast"
+                );
+
+
+            const toast =
+                bootstrap.Toast.getOrCreateInstance(
+                    toastElement
+                );
+
+
+            toast.show();
+
+        }
+
+
+
+        /* ==========================================================
+           INITIALIZE
+        ========================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                loadProduct();
+
+                loadRelatedProducts();
+
+                updateCartCount();
+
+                updateWishlistCount();
+
+            }
+        );
+    </script>
+
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+</body>
+
+</html>

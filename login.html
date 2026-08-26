@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - ShopNova</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: radial-gradient( circle at 10% 20%, rgba(124, 58, 237, 0.10), transparent 25%), radial-gradient( circle at 90% 80%, rgba(236, 72, 153, 0.10), transparent 25%), #f7f8fc;
+            color: #101828;
+        }
+        
+        a {
+            text-decoration: none;
+        }
+        /* =====================================================
+           TOP BAR
+        ===================================================== */
+        
+        .top-bar {
+            background: #101828;
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        
+        .top-bar-content {
+            max-width: 1450px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar i {
+            color: #fbbf24;
+            margin-right: 5px;
+        }
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+        
+        .navbar-custom {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 0;
+        }
+        
+        .navbar-container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #172554;
+            font-size: 29px;
+            font-weight: 800;
+        }
+        
+        .brand:hover {
+            color: #172554;
+        }
+        
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            background: linear-gradient( 135deg, #4f46e5, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+        }
+        
+        .brand span {
+            color: #5b21b6;
+        }
+        
+        .back-home {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #344054;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .back-home:hover {
+            color: #5b21b6;
+        }
+        /* =====================================================
+           LOGIN PAGE
+        ===================================================== */
+        
+        .login-section {
+            min-height: calc(100vh - 130px);
+            padding: 45px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 45% 55%;
+            box-shadow: 0 25px 70px rgba(16, 24, 40, 0.12);
+            border: 1px solid #eaecf0;
+        }
+        /* =====================================================
+           LEFT SIDE
+        ===================================================== */
+        
+        .login-left {
+            position: relative;
+            overflow: hidden;
+            padding: 55px;
+            background: radial-gradient( circle at 75% 20%, rgba(167, 139, 250, 0.35), transparent 28%), linear-gradient( 145deg, #111827, #312e81 55%, #581c87);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-left::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 50px solid rgba(255, 255, 255, 0.06);
+            right: -100px;
+            bottom: -70px;
+        }
+        
+        .login-left::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            top: -60px;
+            left: -50px;
+        }
+        
+        .left-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            width: fit-content;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-badge i {
+            color: #fbbf24;
+        }
+        
+        .login-left h1 {
+            font-size: 42px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .login-left h1 span {
+            background: linear-gradient( 90deg, #c4b5fd, #f9a8d4);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        
+        .login-left-description {
+            color: #dbe4ff;
+            line-height: 1.7;
+            font-size: 15px;
+            max-width: 370px;
+            margin-bottom: 35px;
+        }
+        /* Benefits */
+        
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+        
+        .benefit-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+        
+        .benefit-text strong {
+            display: block;
+            font-size: 14px;
+        }
+        
+        .benefit-text small {
+            color: #c7d2fe;
+            font-size: 12px;
+        }
+        /* Shopping icon */
+        
+        .shopping-visual {
+            position: absolute;
+            right: 40px;
+            bottom: 40px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .shopping-visual i {
+            font-size: 55px;
+            color: #e9d5ff;
+        }
+        /* =====================================================
+           RIGHT SIDE
+        ===================================================== */
+        
+        .login-right {
+            padding: 55px 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-form-wrapper {
+            width: 100%;
+            max-width: 420px;
+        }
+        
+        .login-heading {
+            margin-bottom: 30px;
+        }
+        
+        .login-heading h2 {
+            font-size: 31px;
+            font-weight: 800;
+            color: #101828;
+            margin-bottom: 8px;
+        }
+        
+        .login-heading p {
+            color: #667085;
+            font-size: 14px;
+            margin: 0;
+        }
+        /* =====================================================
+           FORM
+        ===================================================== */
+        
+        .form-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #344054;
+            margin-bottom: 8px;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #98a2b3;
+            font-size: 18px;
+            z-index: 2;
+        }
+        
+        .form-control-custom {
+            width: 100%;
+            height: 52px;
+            border: 1px solid #d0d5dd;
+            border-radius: 10px;
+            padding: 0 48px;
+            outline: none;
+            color: #101828;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        
+        .form-control-custom:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.10);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #667085;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .password-toggle:hover {
+            color: #5b21b6;
+        }
+        /* =====================================================
+           OPTIONS
+        ===================================================== */
+        
+        .login-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 15px 0 25px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #475467;
+        }
+        
+        .remember-me input {
+            width: 16px;
+            height: 16px;
+            accent-color: #7c3aed;
+        }
+        
+        .forgot-password {
+            color: #6d28d9;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .forgot-password:hover {
+            color: #4c1d95;
+        }
+        /* =====================================================
+           LOGIN BUTTON
+        ===================================================== */
+        
+        .login-button {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient( 135deg, #5b21b6, #7c3aed);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            transition: 0.3s;
+            box-shadow: 0 8px 18px rgba(124, 58, 237, 0.20);
+        }
+        
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(124, 58, 237, 0.28);
+        }
+        /* =====================================================
+           DIVIDER
+        ===================================================== */
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 28px 0;
+            color: #98a2b3;
+            font-size: 12px;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #eaecf0;
+        }
+        /* =====================================================
+           SOCIAL LOGIN
+        ===================================================== */
+        
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .social-button {
+            height: 48px;
+            border: 1px solid #d0d5dd;
+            background: white;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            color: #344054;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .social-button:hover {
+            background: #f9fafb;
+            border-color: #98a2b3;
+        }
+        
+        .social-button i {
+            font-size: 18px;
+        }
+        
+        .google-icon {
+            color: #db4437;
+        }
+        
+        .facebook-icon {
+            color: #1877f2;
+        }
+        /* =====================================================
+           REGISTER
+        ===================================================== */
+        
+        .register-text {
+            text-align: center;
+            margin-top: 28px;
+            color: #667085;
+            font-size: 14px;
+        }
+        
+        .register-link {
+            color: #6d28d9;
+            font-weight: 800;
+        }
+        
+        .register-link:hover {
+            color: #4c1d95;
+        }
+        /* =====================================================
+           ERROR / SUCCESS
+        ===================================================== */
+        
+        .message-box {
+            display: none;
+            border-radius: 9px;
+            padding: 12px 14px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        
+        .message-box.error {
+            display: block;
+            background: #fef3f2;
+            color: #b42318;
+            border: 1px solid #fecdca;
+        }
+        
+        .message-box.success {
+            display: block;
+            background: #ecfdf3;
+            color: #027a48;
+            border: 1px solid #abefc6;
+        }
+        /* =====================================================
+           DEMO ACCOUNT
+        ===================================================== */
+        
+        .demo-box {
+            margin-top: 20px;
+            padding: 13px 15px;
+            background: #f8f5ff;
+            border: 1px solid #e9d5ff;
+            border-radius: 9px;
+            font-size: 12px;
+            color: #5b21b6;
+        }
+        
+        .demo-box strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+        
+        .page-footer {
+            text-align: center;
+            color: #98a2b3;
+            font-size: 12px;
+            padding: 20px;
+        }
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+        
+        @media (max-width: 900px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+            .login-left {
+                display: none;
+            }
+            .login-right {
+                padding: 50px 40px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .top-bar {
+                display: none;
+            }
+            .navbar-container {
+                padding: 0 18px;
+            }
+            .brand {
+                font-size: 24px;
+            }
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .login-section {
+                padding: 25px 12px;
+            }
+            .login-right {
+                padding: 40px 24px;
+            }
+            .login-heading h2 {
+                font-size: 27px;
+            }
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+            .login-options {
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+     TOP BAR
+========================================================= -->
+
+    <div class="top-bar">
+
+        <div class="top-bar-content">
+
+            <div>
+                <i class="bi bi-stars"></i> Welcome to ShopNova
+            </div>
+
+            <div>
+                <i class="bi bi-truck"></i> Free shipping on orders over $49
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+    <nav class="navbar-custom">
+
+        <div class="navbar-container">
+
+            <!-- Logo -->
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-icon">
+                    <i class="bi bi-bag-heart-fill"></i>
+                </div>
+
+                Shop<span>Nova</span>
+
+            </a>
+
+
+            <!-- Back Home -->
+
+            <a href="index.html" class="back-home">
+
+                <i class="bi bi-arrow-left"></i> Back to Home
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================================================
+     LOGIN SECTION
+========================================================= -->
+
+    <section class="login-section">
+
+        <div class="login-wrapper">
+
+
+            <!-- =================================================
+             LEFT PANEL
+        ================================================== -->
+
+            <div class="login-left">
+
+                <div class="left-content">
+
+
+                    <div class="welcome-badge">
+
+                        <i class="bi bi-stars"></i> WELCOME BACK
+
+                    </div>
+
+
+                    <h1>
+
+                        Your Shopping
+                        <br>
+
+                        <span>Adventure</span> Starts Here.
+
+                    </h1>
+
+
+                    <p class="login-left-description">
+
+                        Sign in to access your personalized shopping experience, track orders, save your wishlist and discover exclusive offers.
+
+                    </p>
+
+
+                    <!-- Benefit 1 -->
+
+                    <div class="benefit">
+
+                        <div class="benefit-icon">
+
+                            <i class="bi bi-lightning-charge"></i>
+
+                        </div>
+
+                        <div class="benefit-text">
+
+                            <strong>Faster Shopping</strong>
+
+                            <small>
+                            Save your preferences and shop faster
+                        </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Benefit 2 -->
+
+                    <div class="benefit">
+
+                        <div class="benefit-icon">
+
+                            <i class="bi bi-heart"></i>
+
+                        </div>
+
+                        <div class="benefit-text">
+
+                            <strong>Save Your Favorites</strong>
+
+                            <small>
+                            Keep all your favorite products together
+                        </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Benefit 3 -->
+
+                    <div class="benefit">
+
+                        <div class="benefit-icon">
+
+                            <i class="bi bi-box-seam"></i>
+
+                        </div>
+
+                        <div class="benefit-text">
+
+                            <strong>Track Your Orders</strong>
+
+                            <small>
+                            Easily follow every order
+                        </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="shopping-visual">
+
+                    <i class="bi bi-bag-heart-fill"></i>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             RIGHT PANEL
+        ================================================== -->
+
+            <div class="login-right">
+
+                <div class="login-form-wrapper">
+
+
+                    <!-- Heading -->
+
+                    <div class="login-heading">
+
+                        <h2>
+                            Welcome Back 👋
+                        </h2>
+
+                        <p>
+                            Sign in to continue shopping with ShopNova.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Message -->
+
+                    <div id="messageBox" class="message-box"></div>
+
+
+                    <!-- Login Form -->
+
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+
+
+                        <!-- Email -->
+
+                        <div class="mb-3">
+
+                            <label for="email" class="form-label">
+                            Email Address
+                        </label>
+
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-envelope input-icon"></i>
+
+
+                                <input type="email" id="email" class="form-control-custom" placeholder="Enter your email" autocomplete="email" required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Password -->
+
+                        <div class="mb-2">
+
+                            <label for="password" class="form-label">
+                            Password
+                        </label>
+
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-lock input-icon"></i>
+
+
+                                <input type="password" id="password" class="form-control-custom" placeholder="Enter your password" autocomplete="current-password" required>
+
+
+                                <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Show password">
+
+                                <i
+                                    id="passwordIcon"
+                                    class="bi bi-eye"
+                                ></i>
+
+                            </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Options -->
+
+                        <div class="login-options">
+
+                            <label class="remember-me">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe"
+                            >
+
+                            Remember me
+
+                        </label>
+
+
+                            <a href="#" class="forgot-password" onclick="forgotPassword(event)">
+                            Forgot Password?
+                        </a>
+
+                        </div>
+
+
+
+                        <!-- Login Button -->
+
+                        <button type="submit" class="login-button">
+
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+
+                        Sign In
+
+                    </button>
+
+                    </form>
+
+
+
+                    <!-- Divider -->
+
+                    <div class="divider">
+                        OR CONTINUE WITH
+                    </div>
+
+
+
+                    <!-- Social -->
+
+                    <div class="social-buttons">
+
+                        <button type="button" class="social-button" onclick="socialLogin('Google')">
+
+                        <i class="bi bi-google google-icon"></i>
+
+                        Google
+
+                    </button>
+
+
+                        <button type="button" class="social-button" onclick="socialLogin('Facebook')">
+
+                        <i class="bi bi-facebook facebook-icon"></i>
+
+                        Facebook
+
+                    </button>
+
+                    </div>
+
+
+
+                    <!-- Demo -->
+
+                    <div class="demo-box">
+
+                        <strong>
+                        <i class="bi bi-info-circle me-1"></i>
+                        Demo Login
+                    </strong> Email: demo@shopnova.com
+
+                        <br> Password: 123456
+
+                    </div>
+
+
+
+                    <!-- Register -->
+
+                    <div class="register-text">
+
+                        Don't have an account?
+
+                        <a href="register.html" class="register-link">
+                        Create Account
+                    </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================================
+     FOOTER
+========================================================= -->
+
+    <div class="page-footer">
+
+        © 2026 ShopNova. All Rights Reserved.
+
+    </div>
+
+
+
+    <!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+    <script>
+        /* =====================================================
+               PASSWORD SHOW / HIDE
+            ===================================================== */
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const icon =
+                document.getElementById("passwordIcon");
+
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                icon.classList.remove("bi-eye");
+
+                icon.classList.add("bi-eye-slash");
+
+            } else {
+
+                password.type = "password";
+
+                icon.classList.remove("bi-eye-slash");
+
+                icon.classList.add("bi-eye");
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        function showMessage(message, type) {
+
+            const messageBox =
+                document.getElementById("messageBox");
+
+
+            messageBox.textContent = message;
+
+            messageBox.className =
+                "message-box " + type;
+
+
+        }
+
+
+
+        /* =====================================================
+           LOGIN
+        ===================================================== */
+
+        function handleLogin(event) {
+
+            event.preventDefault();
+
+
+            const email =
+                document
+                .getElementById("email")
+                .value
+                .trim()
+                .toLowerCase();
+
+
+            const password =
+                document
+                .getElementById("password")
+                .value;
+
+
+            const rememberMe =
+                document
+                .getElementById("rememberMe")
+                .checked;
+
+
+            if (email === "" || password === "") {
+
+                showMessage(
+                    "Please enter your email and password.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            /*
+             * Demo account
+             */
+
+            if (
+                email === "demo@shopnova.com" &&
+                password === "123456"
+            ) {
+
+                const user = {
+
+                    email: email,
+
+                    name: "Demo User",
+
+                    loginTime: new Date().toISOString()
+
+                };
+
+
+                localStorage.setItem(
+                    "shopNovaUser",
+                    JSON.stringify(user)
+                );
+
+
+                if (rememberMe) {
+
+                    localStorage.setItem(
+                        "shopNovaRemember",
+                        "true"
+                    );
+
+                } else {
+
+                    localStorage.removeItem(
+                        "shopNovaRemember"
+                    );
+
+                }
+
+
+                showMessage(
+                    "Login successful! Redirecting...",
+                    "success"
+                );
+
+
+                setTimeout(function() {
+
+                    window.location.href =
+                        "index.html";
+
+                }, 1200);
+
+
+                return;
+
+            }
+
+
+            /*
+             * Registered users
+             */
+
+            const users =
+                JSON.parse(
+                    localStorage.getItem(
+                        "shopNovaUsers"
+                    )
+                ) || [];
+
+
+            const user =
+                users.find(function(item) {
+
+                    return (
+                        item.email.toLowerCase() === email &&
+                        item.password === password
+                    );
+
+                });
+
+
+            if (user) {
+
+                localStorage.setItem(
+                    "shopNovaUser",
+                    JSON.stringify({
+                        name: user.name,
+                        email: user.email,
+                        loginTime: new Date().toISOString()
+                    })
+                );
+
+
+                if (rememberMe) {
+
+                    localStorage.setItem(
+                        "shopNovaRemember",
+                        "true"
+                    );
+
+                } else {
+
+                    localStorage.removeItem(
+                        "shopNovaRemember"
+                    );
+
+                }
+
+
+                showMessage(
+                    "Login successful! Redirecting...",
+                    "success"
+                );
+
+
+                setTimeout(function() {
+
+                    window.location.href =
+                        "index.html";
+
+                }, 1200);
+
+
+            } else {
+
+                showMessage(
+                    "Invalid email or password. Please try again.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           FORGOT PASSWORD
+        ===================================================== */
+
+        function forgotPassword(event) {
+
+            event.preventDefault();
+
+
+            const email =
+                document
+                .getElementById("email")
+                .value
+                .trim();
+
+
+            if (email === "") {
+
+                showMessage(
+                    "Please enter your email address first.",
+                    "error"
+                );
+
+                document
+                    .getElementById("email")
+                    .focus();
+
+                return;
+
+            }
+
+
+            showMessage(
+                "Password reset instructions would be sent to " +
+                email +
+                ".",
+                "success"
+            );
+
+        }
+
+
+
+        /* =====================================================
+           SOCIAL LOGIN
+        ===================================================== */
+
+        function socialLogin(provider) {
+
+            showMessage(
+                provider +
+                " login is a demo feature in this frontend-only project.",
+                "success"
+            );
+
+        }
+
+
+
+        /* =====================================================
+           LOAD SAVED EMAIL
+        ===================================================== */
+
+        window.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                const remember =
+                    localStorage.getItem(
+                        "shopNovaRemember"
+                    );
+
+
+                const user =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "shopNovaUser"
+                        )
+                    );
+
+
+                if (
+                    remember === "true" &&
+                    user
+                ) {
+
+                    document
+                        .getElementById("email")
+                        .value =
+                        user.email;
+
+                    document
+                        .getElementById("rememberMe")
+                        .checked = true;
+
+                }
+
+            }
+        );
+    </script>
+
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+</body>
+
+</html>
